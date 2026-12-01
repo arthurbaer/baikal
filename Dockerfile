@@ -8,7 +8,7 @@ RUN test -n "$BAIKAL_VERSION" || (echo "BAIKAL_VERSION fehlt (--build-arg)" && e
 RUN apk add --no-cache git
 WORKDIR /src
 RUN git clone --depth 1 --branch "${BAIKAL_VERSION}" https://github.com/sabre-io/Baikal.git . \
- && composer config platform.php 8.2 \
+ && composer config platform.php 8.3 \
  && composer install --no-dev --no-interaction --optimize-autoloader \
  && rm -rf .git tests
 
