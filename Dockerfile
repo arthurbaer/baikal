@@ -9,6 +9,7 @@ RUN apk add --no-cache git
 WORKDIR /src
 RUN git clone --depth 1 --branch "${BAIKAL_VERSION}" https://github.com/sabre-io/Baikal.git . \
  && composer config platform.php 8.3 \
+ && composer require "twig/twig:^3.27.1" --no-update --no-interaction \
  && composer install --no-dev --no-interaction --optimize-autoloader \
  && rm -rf .git tests
 
