@@ -1,20 +1,22 @@
 # syntax=docker/dockerfile:1
 ARG BAIKAL_VERSION
+ARG PHP_VERSION=8.5
 
 # ---- Stage 1: Baikal-Quelltext holen und Abhängigkeiten installieren ----
 FROM composer:2 AS build
 ARG BAIKAL_VERSION
+ARG PHP_VERSION
 RUN test -n "$BAIKAL_VERSION" || (echo "BAIKAL_VERSION fehlt (--build-arg)" && exit 1)
 RUN apk add --no-cache git
 WORKDIR /src
 RUN git clone --depth 1 --branch "${BAIKAL_VERSION}" https://github.com/sabre-io/Baikal.git . \
- && composer config platform.php 8.3 \
+ && composer config platform.php ${PHP_VERSION} \
  && composer require "twig/twig:^3.27.1" --no-update --no-interaction \
  && composer install --no-dev --no-interaction --optimize-autoloader \
  && rm -rf .git tests
 
 # ---- Stage 2: Laufzeit-Image (Apache + PHP) ----
-FROM php:8.3-apache
+FROM php:${PHP_VERSION}-apache
 ARG BAIKAL_VERSION
 LABEL org.opencontainers.image.title="Baikal" \
       org.opencontainers.image.version="${BAIKAL_VERSION}" \
