@@ -1,4 +1,4 @@
-# Baïkal Docker-Image 📆+📔 in 🐋
+# Baïkal Docker-Image 📆+📓 in 🐋
 
 Baïkal Docker-Image mit [sabre-io/Baikal](https://github.com/sabre-io/Baikal) gebaut, veröffentlicht unter `ghcr.io/arthurbaer/baikal:latest`.
 
