@@ -1,7 +1,6 @@
-# Baïkal Docker-Image
+# Baïkal Docker-Image 🐋
 
-Automatisch gebautes Image von [sabre-io/Baikal](https://github.com/sabre-io/Baikal),
-veröffentlicht unter `ghcr.io/arthurbaer/baikal`.
+Baïkal Docker-Image mit [sabre-io/Baikal](https://github.com/sabre-io/Baikal) gebaut, veröffentlicht unter `ghcr.io/arthurbaer/baikal:latest`.
 
 Baïkal ist ein schlanker CalDAV- und CardDAV-Server. Er bietet eine umfangreiche Weboberfläche, über die sich Benutzer, Adressbücher und Kalender einfach verwalten lassen. Die Installation ist schnell und unkompliziert und erfordert lediglich einen einfachen PHP-fähigen Server. Die Daten können in einer MySQL-, PostgreSQL- oder SQLite-Datenbank gespeichert werden.
 
